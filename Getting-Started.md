@@ -2,36 +2,29 @@
 
 ## Adding the dependency
 
-The artifact lives in Codeberg's package registry.
+The artifact is on Maven Central, no extra repository is needed.
 
 **Maven**
 
 ```xml
-<repositories>
-  <repository>
-    <id>codeberg</id>
-    <url>https://codeberg.org/api/packages/LucasTHCR/maven</url>
-  </repository>
-</repositories>
-
 <dependency>
-  <groupId>de.empireblocks</groupId>
+  <groupId>dev.paperstream</groupId>
   <artifactId>updater-api</artifactId>
-  <version>1.7.0</version>
+  <version>1.9.0</version>
 </dependency>
 ```
 
 **Gradle (Kotlin DSL)**
 
 ```kotlin
-repositories {
-    maven("https://codeberg.org/api/packages/LucasTHCR/maven")
-}
-
 dependencies {
-    implementation("de.empireblocks:updater-api:1.7.0")
+    implementation("dev.paperstream:updater-api:1.9.0")
 }
 ```
+
+Versions up to 1.8.0 were published as `de.empireblocks:updater-api` in Codeberg's package registry
+(`https://codeberg.org/api/packages/LucasTHCR/maven`) and on GitHub Packages. The code is the same and
+the packages are still `de.empireblocks.updaterapi`. From 1.9.0 on, the old coordinates point to the new ones.
 
 The library is not a plugin — there is nothing to install on the server. Shade
 it into your own jar, or copy the sources; Apache-2.0 permits both.
