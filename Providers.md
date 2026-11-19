@@ -15,6 +15,7 @@ platforms is the normal case, not an edge case.
 | `GitHubReleasesProvider` | owner + repo | size, hash with a `.sha256` or `.sha512` asset | no |
 | `CodebergProvider` | owner + repo | size, hash with a `.sha256` or `.sha512` asset | no |
 | `MavenProvider` | repo URL + coordinates | size only | no |
+| `SpigotProvider` | numeric resource ID | none, no file | no |
 
 "Size only" means the download is checked against the `Content-Length` the
 platform declared. That catches truncation, not tampering — see [Security](Security).
@@ -153,3 +154,22 @@ deploy snapshots to the same repository, this will find them.
 
 The file size comes from a `HEAD` request; a failure there is not fatal and
 simply leaves the size unknown.
+
+## SpigotProvider
+
+```java
+new SpigotProvider("6245", userAgent)
+```
+
+Tells the user that a newer version of a SpigotMC resource exists, nothing more. SpigotMC does not
+allow automatic downloads, many resources are external or paid, and there is no checksum. The version
+it returns has no file: `UpdateVersion.isDownloadable()` is `false`, and `AutoUpdater` answers it with
+the status `NOTIFY_ONLY` and the URL of the resource page instead of downloading.
+
+It asks `https://api.spigotmc.org/legacy/update.php?resource=<id>` first, which answers with the
+bare version name, and Spiget (`api.spiget.org/v2/resources/<id>/versions/latest`) when that fails.
+SpigotMC has no release channels, so the version counts as a release and the provider returns nothing
+when `release` is not among the accepted types.
+
+Combine it with a provider that has a file. When both report the same version, the one with a file
+wins, so `AutoUpdater` still works. With `PluginUpdates` it is one more line: `.spigot("6245")`.
